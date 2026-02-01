@@ -1,0 +1,117 @@
+<div class="suggestions-container">
+  <div class="page-header">
+    <h2 class="page-title">📝 Toutes les Suggestions</h2>
+    <p class="page-subtitle">Explorez et soutenez les meilleures idées</p>
+  </div>
+
+  <!-- Barre de recherche stylisée -->
+  <div class="search-container">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchText" 
+        placeholder="Rechercher une suggestion par titre ou catégorie..."
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">{{ suggestions.length }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ filteredSuggestions.length }}</span>
+      <span class="stat-label">Affichées</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{ favorites.length }}</span>
+      <span class="stat-label">Favoris</span>
+    </div>
+  </div>
+
+  <!-- Liste des suggestions avec nouveau design -->
+  <div class="suggestions-grid">
+    <article 
+      *ngFor="let suggestion of filteredSuggestions" 
+      class="suggestion-card"
+      [class.card-accepted]="suggestion.status === 'acceptee'"
+      [class.card-rejected]="suggestion.status === 'refusee'"
+      [class.card-pending]="suggestion.status === 'en_attente'"
+    >
+      <!-- En-tête de la carte -->
+      <div class="card-header">
+        <span class="category-tag">{{ suggestion.category }}</span>
+        <span 
+          class="status-indicator"
+          [class.status-accepted]="suggestion.status === 'acceptee'"
+          [class.status-rejected]="suggestion.status === 'refusee'"
+          [class.status-pending]="suggestion.status === 'en_attente'"
+        >
+          {{ suggestion.status === 'acceptee' ? '✓ Acceptée' : 
+             suggestion.status === 'refusee' ? '✗ Refusée' : 
+             '⏳ En attente' }}
+        </span>
+      </div>
+
+      <!-- Titre -->
+      <h3 class="card-title">{{ suggestion.title }}</h3>
+
+      <!-- Description -->
+      <p class="card-description">{{ suggestion.description }}</p>
+
+      <!-- Métadonnées -->
+      <div class="card-meta">
+        <span class="meta-item">
+          <span class="meta-icon">📅</span>
+          {{ suggestion.date | date:'dd MMM yyyy' }}
+        </span>
+        <span class="meta-item">
+          <span class="meta-icon">❤️</span>
+          {{ suggestion.nbLikes }} J'aime
+        </span>
+      </div>
+
+      <!-- Actions -->
+      <div class="card-actions">
+        <button 
+          class="action-btn btn-like" 
+          (click)="likeSuggestion(suggestion)"
+        >
+          <span class="btn-icon">👍</span>
+          J'aime
+        </button>
+        <button 
+          class="action-btn btn-favorite" 
+          (click)="addToFavorites(suggestion)"
+        >
+          <span class="btn-icon">⭐</span>
+          Favoris
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Section Favoris redessinée -->
+  <div *ngIf="favorites.length > 0" class="favorites-panel">
+    <div class="panel-header">
+      <h3 class="panel-title">
+        <span class="panel-icon">⭐</span>
+        Mes Favoris
+        <span class="panel-count">{{ favorites.length }}</span>
+      </h3>
+    </div>
+    <div class="favorites-list">
+      <div *ngFor="let fav of favorites" class="favorite-item">
+        <span class="favorite-icon">📌</span>
+        <div class="favorite-content">
+          <strong>{{ fav.title }}</strong>
+          <span class="favorite-category">{{ fav.category }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
